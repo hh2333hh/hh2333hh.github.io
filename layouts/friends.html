@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="friend-sites" aria-labelledby="friends-title">
+  <header class="page-header">
+    <h1 id="friends-title">{{ .Title }}</h1>
+  </header>
+  <svg class="friend-rings" viewBox="-190 -140 380 280" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="growth-ring" vector-effect="non-scaling-stroke" d="M-104-7C-100-35-57-35-38-54S6-67 27-57C51-45 93-53 104-20S83 18 70 38C56 59 18 51 2 60S-49 58-55 41C-64 17-110 24-104-7Z"/>
+    </defs>
+    {{ range $i, $size := slice .12 .21 .29 .38 .43 .52 .63 .69 .79 .91 .98 1.1 1.19 1.26 1.38 1.52 1.63 1.77 1.84 }}
+      <use href="#growth-ring" transform="rotate({{ sub (mul $i 2) 30 }}) scale({{ $size }} {{ mul $size 1.13 }})"/>
+    {{ end }}
+  </svg>
+  <ul class="friend-list">
+    {{ range $friend := .Params.friends }}
+      <li>
+        <a class="friend-link" href="{{ .url }}" rel="friend external">
+          {{ with resources.Get .avatar }}
+            <span class="friend-avatar">
+              <img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy"
+                {{ with $friend.portrait }}style="width: {{ mul .zoom 100 }}%; height: auto; transform: translate(-{{ .x }}%, -{{ .y }}%)"{{ end }}>
+            </span>
+          {{ end }}
+          <span class="friend-info">
+            <strong>{{ .name }} {{ partial "icon.html" "arrow" }}</strong>
+            <span>{{ .description }}</span>
+          </span>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

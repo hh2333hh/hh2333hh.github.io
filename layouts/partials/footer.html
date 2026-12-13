@@ -2,6 +2,7 @@
   <div class="footer-inner">
     <p class="footer-note">© {{ now.Year }} {{ .Site.Title }}<span> · 认真记录，慢慢生长。</span></p>
     <nav class="footer-links" aria-label="页脚导航">
+      {{ with site.GetPage "/friends" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
       <a href="{{ "archives/" | relURL }}">归档</a>
       <a href="{{ "tags/" | relURL }}">标签</a>
       <a href="{{ "index.xml" | relURL }}">RSS {{ partial "icon.html" "rss" }}</a>

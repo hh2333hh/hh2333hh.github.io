@@ -11,6 +11,7 @@
 | 博客 | `/posts/` | `content/posts/` |
 | 学术 | `/academic/` | [content/academic.md](content/academic.md) |
 | 作品 | `/projects/` | `content/projects/` |
+| 友链 | `/friends/` | [content/friends.md](content/friends.md) 中的 `friends` 列表 |
 | 关于我 | `/about/` | `content/about.md` |
 | 归档 | `/archives/` | 自动按文章日期生成 |
 | 标签 | `/tags/` | 自动根据文章的 `tags` 生成 |
@@ -67,6 +68,10 @@ draft: true
 论文的 `date` 填期刊在线发表日或预印本首次提交日，例如 `"2026-10-30"`。页面按日期从新到旧排列，显示到月份。活动按日期倒序，笔记按年份倒序。
 
 简历可以放到 `static/files/cv.pdf`，把 `cv` 填为 `"/files/cv.pdf"`。也可以填写外部链接。学术页作为草稿时，使用 `--buildDrafts` 预览。准备好发布时把 `draft` 改为 `false`，正式站点才会生成这个页面和对应的导航入口。
+
+## 添加友站
+
+将头像放在 `assets/friends/`，在 [content/friends.md](content/friends.md) 的 `friends` 下按显示顺序添加条目。填写 `name`、`url`、`description` 和 `avatar`，头像路径从 `assets/` 下一级写起，例如 `friends/seiran.jpg`。方形头像可以省略 `portrait`，默认居中显示。竖幅插画可参考晴岚的条目，用 `x`、`y` 指定取景中心，用 `zoom` 调整放大倍数。
 
 ## 编辑专题与封面
 
