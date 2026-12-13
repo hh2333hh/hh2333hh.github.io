@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="forest-layout">
+  <div class="trails">
+    {{ range $index, $trail := partialCached "trails.html" . }}
+      <section class="trail">
+        <span class="trail-number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
+        <div>
+          <h2>{{ $trail.question }}</h2>
+          {{ partial "trail-links.html" (dict "pages" $trail.pages "current" "") }}
+        </div>
+      </section>
+    {{ else }}
+      <p class="empty-state">专题正在整理。</p>
+    {{ end }}
+  </div>
+  {{ partial "pythagoras.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,75 @@
+.pythagoras {
+  width: min(100%, 335px);
+  margin: 0 auto;
+  color: var(--accent);
+}
+
+.pythagoras > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pythagoras-crown {
+  fill: currentColor;
+  fill-opacity: .64;
+  stroke-width: .65;
+}
+
+.pythagoras-crown > use:nth-child(-n+2) {
+  fill: url(#py-hatch);
+  fill-opacity: 1;
+  stroke-width: 1.2;
+}
+
+.pythagoras-crown > use:nth-child(3),
+.pythagoras-crown > use:nth-child(5) {
+  fill-opacity: .22;
+}
+
+.pythagoras figcaption,
+.pythagoras-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+
+.pythagoras figcaption {
+  justify-content: space-between;
+  margin: 6px 4% 0;
+  font: 500 14px/1.5 var(--serif);
+  letter-spacing: .06em;
+}
+
+.pythagoras-controls output {
+  min-width: 3.1em;
+  color: var(--text-secondary);
+  font: 12px/1.5 var(--mono);
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.pythagoras-controls button {
+  width: 34px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 18px/1 var(--serif);
+  cursor: pointer;
+}
+
+.pythagoras-controls button:enabled:hover {
+  color: var(--rust);
+}
+
+.pythagoras-controls button:disabled {
+  opacity: .32;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .pythagoras-controls button {
+    width: 42px;
+    height: 44px;
+  }
+}

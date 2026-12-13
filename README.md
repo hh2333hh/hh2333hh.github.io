@@ -6,7 +6,8 @@
 
 | 页面 | 路径 | 内容来源 |
 | --- | --- | --- |
-| 首页 | `/` | 网站首页模板 |
+| 树木（按时间） | `/` | 最近的博文，按日期倒序排列 |
+| 森林（按主题） | `/forest/` | `content/forest.md` 中的专题与篇目顺序 |
 | 博客 | `/posts/` | `content/posts/` |
 | 作品 | `/projects/` | `content/projects/` |
 | 关于我 | `/about/` | `content/about.md` |
@@ -58,9 +59,15 @@ draft: true
 
 草稿可以通过带 `--buildDrafts` 的本地预览查看，但不会进入正式构建。`draft` 只控制网页是否发布，公开仓库里的源文件仍然公开。
 
+## 编辑专题与封面
+
+新文章会自动出现在「树木」和博客列表里。在 [content/forest.md](content/forest.md) 的 `trails` 中编辑「森林」专题。每组的 `question` 是标题，`posts` 按阅读顺序填文章文件名（不含 `.md`）或文章目录名。多篇文章组成的专题也会显示在相应文章末尾。正式构建时，未发布的稿件会自动跳过。
+
+要给文章加横幅，可把与文章同名的 JPG 放入 `assets/covers/`。例如，`assets/covers/千年女优.jpg` 会用作《千年女优》的题图，Hugo 还会生成列表缩略图。未配图的文章沿用文字题头。标题里的全角冒号会把封面上的主标题和副标题分成两行。
+
 ## 修改博客名称
 
-编辑 `hugo.toml` 中的 `title`、`[params]` 下的描述和作者信息。首页大标题由 `homeTitle`、`homeSubtitle` 两行组成，介绍文字是 `homeDescription`。文章内容在 `content/posts/`，样式在 `assets/css/main.css`。
+编辑 `hugo.toml` 中的 `title`、`[params]` 下的描述和作者信息。山林插画上显示站名，下面的题句由 `homeTitle` 和 `homeSubtitle` 组成。文章内容在 `content/posts/`，样式在 `assets/css/main.css`。
 
 作品内容放在 `content/projects/`，个人介绍编辑 `content/about.md`。维护这些 Markdown 文件后，同步到 GitHub 即可更新对应页面。
 

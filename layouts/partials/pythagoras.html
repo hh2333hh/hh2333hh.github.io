@@ -1,0 +1,41 @@
+<figure class="pythagoras">
+  <svg viewBox="0 0 360 280" role="img" aria-label="两条直角边上的正方形不断分枝，长成一棵树。">
+    <defs>
+      <pattern id="py-hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+        <path d="M-1 1L1-1M0 5L5 0M4 6L6 4" stroke="currentColor" stroke-width=".9"/>
+      </pattern>
+      <path id="py-0" d="M-28 0V-56H28V0Z" vector-effect="non-scaling-stroke"/>
+      {{/* Each level consists of two scaled and rotated copies of the previous one. */}}
+      {{ range seq 1 9 }}
+      <g id="py-{{ . }}">
+        <use href="#py-{{ sub . 1 }}" transform="matrix(.5 -.5 .5 .5 -14 -70)"/>
+        <use href="#py-{{ sub . 1 }}" transform="matrix(.5 .5 -.5 .5 14 -70)"/>
+      </g>
+      {{ end }}
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width=".8" opacity=".33" stroke-dasharray="4 4">
+      <circle cx="180" cy="135" r="117"/>
+      <path d="M180 4V242M8 135H352M16 186H344M25 242H335"/>
+    </g>
+    <g class="pythagoras-crown" transform="translate(180 242)" stroke="currentColor">
+      {{ range seq 0 9 }}
+      <use href="#py-{{ . }}"{{ if gt . 7 }} display="none"{{ end }}/>
+      {{ end }}
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M152 248V258M208 248V258M152 253H208"/>
+      <path d="M174 164L180 170L186 164" stroke="var(--rust)" stroke-width="1.7"/>
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-style="italic">
+      <text x="129" y="184">a</text><text x="231" y="184">b</text><text x="180" y="272">c</text>
+    </g>
+  </svg>
+  <figcaption>
+    <span>毕达哥拉斯树</span>
+    <span class="pythagoras-controls" hidden>
+      <button type="button" aria-label="减少一层" data-step="-1">−</button>
+      <output aria-live="polite">8 层</output>
+      <button type="button" aria-label="增加一层" data-step="1">＋</button>
+    </span>
+  </figcaption>
+</figure>

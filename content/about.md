@@ -8,7 +8,7 @@ focus: math and AI
 
 ## 自我介绍
 
-一名一般路过Math PhD.
+一般路过 Math PhD，啥都写写。
 
 ## 关于这个小站
 
@@ -16,7 +16,7 @@ focus: math and AI
 
 ## 我的兴趣
 
-数学, ai, 历史, 哲学, 一切使人惊异的东西。
+数学、AI、历史、哲学，balabala。
 
 ## 找到我
 

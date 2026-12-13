@@ -1,0 +1,19 @@
+{{- /* Resolve curated reading order against the pages included in this build. */ -}}
+{{- $trails := slice -}}
+{{- $published := where site.RegularPages "Type" "posts" -}}
+{{- with site.GetPage "/forest" -}}
+  {{- range .Params.trails -}}
+    {{- $pages := slice -}}
+    {{- range .posts -}}
+      {{- with site.GetPage (printf "/posts/%s" .) -}}
+        {{- if in $published . -}}
+          {{- $pages = $pages | append . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $pages -}}
+      {{- $trails = $trails | append (dict "question" .question "pages" $pages) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $trails -}}

@@ -1,0 +1,12 @@
+<ol class="trail-links">
+  {{- range .pages }}
+    <li>
+      {{- $label := index (split .Title "：") 0 -}}
+      {{- if eq .RelPermalink $.current -}}
+        <span aria-current="page">{{ $label }}</span>
+      {{- else -}}
+        <a href="{{ .RelPermalink }}">{{ $label }}{{ if .Draft }} <small>草稿</small>{{ end }}</a>
+      {{- end -}}
+    </li>
+  {{- end }}
+</ol>

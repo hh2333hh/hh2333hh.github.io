@@ -1,20 +1,35 @@
+{{ $forest := eq .Layout "forest" }}
+{{ $journal := or .IsHome $forest }}
 <header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="{{ "" | relURL }}" aria-label="{{ .Site.Title }}首页">
-      <span class="brand-mark">{{ partial "icon.html" "leaf" }}</span>
-      <span class="brand-name">{{ .Site.Title }}</span>
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="{{ "" | relURL }}"{{ if .IsHome }} class="is-active" aria-current="page"{{ end }}>首页</a>
-      <a href="{{ "posts/" | relURL }}"{{ if or (eq .Section "posts") (eq .Layout "archives") (in (slice "taxonomy" "term") .Kind) }} class="is-active" aria-current="{{ if and (eq .Kind "section") (eq .Section "posts") }}page{{ else }}true{{ end }}"{{ end }}>博客</a>
-      <a href="{{ "projects/" | relURL }}"{{ if eq .Section "projects" }} class="is-active" aria-current="{{ if eq .Kind "section" }}page{{ else }}true{{ end }}"{{ end }}>作品</a>
-      <a href="{{ "about/" | relURL }}"{{ if eq .Layout "about" }} class="is-active" aria-current="page"{{ end }}>关于我</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅色模式" title="切换深浅色模式">
-        <span class="theme-icon-moon">{{ partial "icon.html" "moon" }}</span>
-        <span class="theme-icon-sun">{{ partial "icon.html" "sun" }}</span>
-      </button>
+  {{ if $journal }}
+    {{ $day := resources.Get "landscape/light.webp" | fingerprint }}
+    {{ $night := resources.Get "landscape/dark.webp" | fingerprint }}
+    <div class="landscape" style="--day: url('{{ $day.RelPermalink }}'); --night: url('{{ $night.RelPermalink }}')">
+      <div class="masthead">
+        <h1><a href="{{ "" | relURL }}">{{ .Site.Title }}</a>{{ if $forest }}<span class="sr-only"> · 森林专题</span>{{ end }}</h1>
+        {{ $motto := print .Site.Params.homeTitle .Site.Params.homeSubtitle }}
+        <p>{{ with .Site.GetPage "/posts/树木与森林" }}<a href="{{ .RelPermalink }}" title="读读站名的由来">{{ $motto }}</a>{{ else }}{{ $motto }}{{ end }}</p>
+      </div>
     </div>
+  {{ end }}
+  <div class="header-inner">
+    {{ if $journal }}
+      <nav class="reading-nav" aria-label="阅读方式">
+        <a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>树木 <span>按时间</span></a>
+        <a href="{{ "forest/" | relURL }}"{{ if $forest }} aria-current="page"{{ end }}>森林 <span>按主题</span></a>
+      </nav>
+    {{ else }}
+      <a class="brand" href="{{ "" | relURL }}" aria-label="{{ .Site.Title }}首页">{{ .Site.Title }}</a>
+    {{ end }}
+    <nav class="site-nav" aria-label="主导航">
+      {{ if not $journal }}<a href="{{ "forest/" | relURL }}">森林</a>{{ end }}
+      <a href="{{ "posts/" | relURL }}"{{ if or (eq .Section "posts") (eq .Layout "archives") (in (slice "taxonomy" "term") .Kind) }} aria-current="{{ if and (eq .Kind "section") (eq .Section "posts") }}page{{ else }}true{{ end }}"{{ end }}>博客</a>
+      <a href="{{ "projects/" | relURL }}"{{ if eq .Section "projects" }} aria-current="{{ if eq .Kind "section" }}page{{ else }}true{{ end }}"{{ end }}>作品</a>
+      <a href="{{ "about/" | relURL }}"{{ if eq .Layout "about" }} aria-current="page"{{ end }}>关于<span>我</span></a>
+    </nav>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅色模式" title="切换深浅色模式">
+      <span class="theme-icon-moon">{{ partial "icon.html" "moon" }}</span>
+      <span class="theme-icon-sun">{{ partial "icon.html" "sun" }}</span>
+    </button>
   </div>
 </header>

@@ -19,13 +19,12 @@ themeButton?.addEventListener('click', () => {
   updateThemeButton();
 });
 
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-  try {
-    if (localStorage.getItem('suiji-theme')) return;
-  } catch {}
-  document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
-  updateThemeButton();
-});
+const toc = document.querySelector('.article-toc details');
+if (toc) {
+  const wide = window.matchMedia('(min-width: 821px)');
+  toc.open = wide.matches;
+  wide.addEventListener('change', event => { toc.open = event.matches; });
+}
 
 const tocLinks = [...document.querySelectorAll('#TableOfContents a')];
 const headings = tocLinks.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
