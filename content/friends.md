@@ -16,4 +16,9 @@ friends:
     url: "https://ckf104.github.io/"
     description: "鹿管领域大神"
     avatar: "friends/ckf104.jpg"
+
+  - name: pride7
+    url: "https://pride7.github.io/"
+    description: "分享有意思的软件、自己做的游戏，还有平时折腾出来的小玩意。"
+    avatar: "friends/pride7.jpg"
 ---
