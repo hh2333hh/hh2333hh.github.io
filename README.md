@@ -9,6 +9,7 @@
 | 树木（按时间） | `/` | 最近的博文，按日期倒序排列 |
 | 森林（按主题） | `/forest/` | `content/forest.md` 中的专题与篇目顺序 |
 | 博客 | `/posts/` | `content/posts/` |
+| 学术 | `/academic/` | [content/academic.md](content/academic.md) |
 | 作品 | `/projects/` | `content/projects/` |
 | 关于我 | `/about/` | `content/about.md` |
 | 归档 | `/archives/` | 自动按文章日期生成 |
@@ -58,6 +59,14 @@ draft: true
 ```
 
 草稿可以通过带 `--buildDrafts` 的本地预览查看，但不会进入正式构建。`draft` 只控制网页是否发布，公开仓库里的源文件仍然公开。
+
+## 维护学术主页
+
+在 [content/academic.md](content/academic.md) 填写姓名、单位、研究兴趣、论文、学术活动、讲义与笔记，以及简历和学术主页链接。复制条目时保留缩进，使用注释中的示例时去掉行首的 `# `。五栏可以独立折叠，研究兴趣和学术发表默认展开。
+
+论文的 `date` 填期刊在线发表日或预印本首次提交日，例如 `"2026-10-30"`。页面按日期从新到旧排列，显示到月份。活动按日期倒序，笔记按年份倒序。
+
+简历可以放到 `static/files/cv.pdf`，把 `cv` 填为 `"/files/cv.pdf"`。也可以填写外部链接。学术页作为草稿时，使用 `--buildDrafts` 预览。准备好发布时把 `draft` 改为 `false`，正式站点才会生成这个页面和对应的导航入口。
 
 ## 编辑专题与封面
 

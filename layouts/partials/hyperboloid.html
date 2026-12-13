@@ -1,0 +1,48 @@
+{{- /* Orthographic projection of the two rulings of x²+y²−z²=1.
+       (x,y) = (cos t,sin t) ± z (−sin t,cos t), with |z| ≤ 1.8. */ -}}
+<svg class="academic-plate" viewBox="0 0 420 264" role="img" aria-label="A one-sheeted hyperboloid with two straight lines crossing at a point on its waist.">
+  <defs>
+    <pattern id="plate-grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <path d="M21 0H0V21" fill="none" stroke="currentColor" stroke-width=".65"/>
+    </pattern>
+    <radialGradient id="plate-fade">
+      <stop offset=".35" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="plate-mask"><rect width="420" height="264" fill="url(#plate-fade)"/></mask>
+  </defs>
+  <rect width="420" height="264" fill="url(#plate-grid)" mask="url(#plate-mask)" opacity=".34"/>
+  <g transform="translate(196 132) rotate(55)" fill="none" stroke="currentColor">
+    <g opacity=".47" stroke-width=".85" stroke-dasharray="4 4">
+      <path d="M0 -152V152 M-116 0H116"/>
+      <ellipse rx="43" ry="12.9"/>
+      <circle r="108" stroke-dasharray="1 4"/>
+    </g>
+    {{ $reach := 77.4 }}
+    {{ $height := mul $reach (math.Sqrt 0.91) }}
+    {{ $radius := math.Sqrt (add (mul $reach $reach) (mul 43.0 43.0)) }}
+    {{ range $side := slice -1.0 1.0 }}
+      <ellipse cy="{{ mul $side $height }}" rx="{{ $radius }}" ry="{{ mul .3 $radius }}" stroke-width="1.3"/>
+    {{ end }}
+    {{ range $i := seq 0 35 }}
+      {{ $angle := div (mul $i math.Pi) 18.0 }}
+      {{ $c := math.Cos $angle }}{{ $s := math.Sin $angle }}
+      {{ $x := mul 43.0 $c }}{{ $y := mul 12.9 $s }}
+      <g stroke-width=".82" opacity="{{ if lt $s 0.0 }}.30{{ else }}.80{{ end }}">
+        {{ range $side := slice -1.0 1.0 }}
+          {{ $dx := mul $side $reach $s }}
+          {{ $dy := sub $height (mul $side 0.3 $reach $c) }}
+          <path d="M{{ printf "%.2f %.2f" (sub $x $dx) (sub $y $dy) }}L{{ printf "%.2f %.2f" (add $x $dx) (add $y $dy) }}"/>
+        {{ end }}
+      </g>
+    {{ end }}
+    <g stroke="var(--rust)" stroke-width="1.45">
+      <path d="M-77.4 -60.935L77.4 86.735M77.4 -60.935L-77.4 86.735"/>
+      <circle cy="12.9" r="3.4" fill="var(--background)"/>
+    </g>
+  </g>
+  <g fill="currentColor" font-family="Georgia,serif" font-style="italic" font-size="16">
+    <text x="324" y="46">z</text>
+    <text x="281" y="232">x² + y² − z² = 1</text>
+  </g>
+</svg>

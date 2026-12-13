@@ -19,6 +19,9 @@
     <script>try{if(localStorage.getItem('suiji-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
     {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
     {{ with resources.Get "js/main.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+    {{ if eq .Layout "academic" }}
+      {{ with resources.Get "css/academic.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+    {{ end }}
     {{ if eq .Layout "forest" }}
       {{ with resources.Get "css/pythagoras.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
       {{ with resources.Get "js/pythagoras.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}

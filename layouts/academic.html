@@ -1,0 +1,79 @@
+{{ define "main" }}
+{{ $profile := .Params }}
+{{ $name := $profile.name }}
+{{ if not $name }}
+  {{ with site.GetPage "/about" }}{{ $name = .Params.displayName }}{{ end }}
+{{ end }}
+<article class="academic" lang="en">
+  <header class="academic-intro">
+    <div>
+      <p class="academic-kicker">Academic Profile</p>
+      <h1>{{ $name | default .Title }}</h1>
+      {{ with $profile.field }}<p class="academic-field">{{ . }}</p>{{ end }}
+      {{ with $profile.affiliation }}<p class="academic-affiliation">{{ . }}</p>{{ end }}
+      {{ if or $profile.scholar $profile.orcid }}
+        <div class="academic-links">
+          {{ with $profile.scholar }}<a href="{{ . }}">Google Scholar</a>{{ end }}
+          {{ with $profile.orcid }}<a href="{{ . }}">ORCID</a>{{ end }}
+        </div>
+      {{ end }}
+    </div>
+    {{ partial "hyperboloid.html" . }}
+  </header>
+
+  {{ $sections := slice
+    (dict "id" "interests" "heading" "Research Interests" "zh" "研究兴趣" "open" true)
+    (dict "id" "publications" "heading" "Publications" "zh" "学术发表" "sort" "date" "open" true)
+    (dict "id" "activities" "heading" "Academic Activities" "zh" "学术活动" "sort" "date")
+    (dict "id" "notes" "heading" "Lecture Notes" "zh" "讲义与笔记" "sort" "year")
+    (dict "id" "cv" "heading" "Curriculum Vitae" "zh" "个人简历")
+  }}
+  {{ range $i, $section := $sections }}
+    <details class="academic-section" id="{{ .id }}"{{ if .open }} open{{ end }}>
+      <summary>
+        <h2 id="{{ .id }}-title">
+          <span class="academic-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <span>{{ .heading }}</span>
+          <span class="academic-leader" aria-hidden="true"></span>
+          <span class="academic-zh" lang="zh-CN">{{ .zh }}</span>
+        </h2>
+      </summary>
+      {{ with index $profile .id }}
+        <div class="academic-content">
+          {{ if eq $section.id "interests" }}
+            <div class="prose">{{ $.RenderString (dict "display" "block") . }}</div>
+          {{ else if eq $section.id "cv" }}
+            <a class="academic-cv" href="{{ . | relURL }}">View CV <span aria-hidden="true">↗</span></a>
+          {{ else }}
+            <ul class="academic-records">
+              {{ range sort . $section.sort "desc" }}
+                <li>
+                  {{ $date := index . $section.sort | default .year }}
+                  <time class="academic-date" datetime="{{ $date }}">
+                    {{- if eq $section.id "publications" }}{{ substr (string $date) 0 7 }}{{ else }}{{ $date }}{{ end -}}
+                  </time>
+                  <div>
+                    <h3>
+                      {{- if .url -}}
+                        <a href="{{ .url }}">{{ .title }}&nbsp;<span aria-hidden="true">↗</span></a>
+                      {{- else -}}
+                        {{ .title }}
+                      {{- end -}}
+                    </h3>
+                    {{ with .authors }}<p>{{ $.RenderString . }}</p>{{ end }}
+                    {{ with .venue }}<p class="record-venue"><em>{{ . }}</em></p>{{ end }}
+                    {{ with .description }}<p>{{ . }}</p>{{ end }}
+                    {{ with .links }}<div class="record-links">{{ $.RenderString . }}</div>{{ end }}
+                  </div>
+                </li>
+              {{ end }}
+            </ul>
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="academic-content academic-pending">{{ if eq $section.id "cv" }}CV not yet available.{{ else }}No entries yet.{{ end }}</p>
+      {{ end }}
+    </details>
+  {{ end }}
+</article>
+{{ end }}

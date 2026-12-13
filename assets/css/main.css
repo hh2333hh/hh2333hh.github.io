@@ -216,6 +216,7 @@ html[data-theme="dark"] .landscape::before {
 .brand {
   font: 650 clamp(22px, 2.65vw, 29px)/1.45 var(--serif);
   letter-spacing: .1em;
+  white-space: nowrap;
 }
 
 .reading-nav,
@@ -1536,7 +1537,7 @@ html[data-theme="dark"] .theme-icon-sun {
   .footer-links { gap: 16px; }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 450px) {
   .journal .header-inner { min-height: 68px; }
   .reading-nav a { flex-direction: column; justify-content: center; gap: 1px; }
 }
@@ -1552,6 +1553,12 @@ html[data-theme="dark"] .theme-icon-sun {
   .trail-links { font-size: 12px; }
   .related h2 a { margin-right: 10px; }
   .footer-links { gap: 10px; }
+}
+
+@media (max-width: 365px) {
+  .header-inner { width: calc(100% - 28px); gap: 6px; }
+  .brand { font-size: 16px; }
+  .site-nav { gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
