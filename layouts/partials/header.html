@@ -23,7 +23,7 @@
     {{ end }}
     <nav class="site-nav" aria-label="主导航">
       {{ if not $journal }}<a href="{{ "forest/" | relURL }}">森林</a>{{ end }}
-      <a href="{{ "posts/" | relURL }}"{{ if or (eq .Section "posts") (eq .Layout "archives") (in (slice "taxonomy" "term") .Kind) }} aria-current="{{ if and (eq .Kind "section") (eq .Section "posts") }}page{{ else }}true{{ end }}"{{ end }}>博客</a>
+      <a href="{{ "posts/" | relURL }}"{{ if or (in (slice "posts" "reviews") .Section) (eq .Layout "archives") (in (slice "taxonomy" "term") .Kind) }} aria-current="{{ if and (eq .Kind "section") (eq .Section "posts") }}page{{ else }}true{{ end }}"{{ end }}>博客</a>
       {{ with site.GetPage "/academic" }}<a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>学术</a>{{ end }}
       <a href="{{ "projects/" | relURL }}"{{ if eq .Section "projects" }} aria-current="{{ if eq .Kind "section" }}page{{ else }}true{{ end }}"{{ end }}>作品</a>
       {{ with site.GetPage "/friends" }}<a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}

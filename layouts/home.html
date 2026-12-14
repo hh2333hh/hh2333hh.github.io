@@ -1,5 +1,21 @@
 {{ define "main" }}
 {{ $pager := .Paginate (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
+{{ if eq $pager.PageNumber 1 }}
+  {{ range where site.Sections "Section" "reviews" }}
+    {{ $reviews := . }}
+    {{ range first 1 .RegularPages.ByDate.Reverse }}
+      <section class="latest-review" aria-labelledby="latest-review-title">
+        <p id="latest-review-title">{{ partial "icon.html" "leaf" }}最近短评</p>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <a class="review-more" href="{{ $reviews.RelPermalink }}">全部短评 {{ partial "icon.html" "arrow" }}</a>
+        <div class="review-preview">
+          {{ partial "review-title.html" . }}
+          <p>{{ .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 115 }}</p>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+{{ end }}
 <section aria-label="最近的文章" class="journal-list">
   {{ range $pager.Pages }}
     <article class="journal-entry">

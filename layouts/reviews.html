@@ -1,0 +1,26 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{ partial "blog-subnav.html" . }}
+{{ $pager := .Paginate .RegularPages.ByDate.Reverse 20 }}
+<section class="reviews" aria-label="全部短评">
+  {{ range $pager.Pages }}
+    <article class="review-entry">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      <div class="review-main">
+        {{ partial "review-title.html" . }}
+        <div class="review-body prose">{{ .Content }}</div>
+      </div>
+      {{ with .Params.post }}
+        {{ with site.GetPage (printf "/posts/%s" .) }}
+          <a class="review-more" href="{{ .RelPermalink }}">读长文<span class="sr-only">{{ .Title }}</span> {{ partial "icon.html" "arrow" }}</a>
+        {{ end }}
+      {{ end }}
+    </article>
+  {{ else }}
+    <p class="empty-state">还没有短评。</p>
+  {{ end }}
+</section>
+{{ partial "pagination.html" $pager }}
+{{ end }}

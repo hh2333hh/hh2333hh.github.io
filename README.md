@@ -9,6 +9,7 @@
 | 树木（按时间） | `/` | 最近的博文，按日期倒序排列 |
 | 森林（按主题） | `/forest/` | `content/forest.md` 中的专题与篇目顺序 |
 | 博客 | `/posts/` | `content/posts/` |
+| 短评 | `/reviews/` | [content/reviews/](content/reviews/) |
 | 学术 | `/academic/` | [content/academic.md](content/academic.md) |
 | 作品 | `/projects/` | `content/projects/` |
 | 友链 | `/friends/` | [content/friends.md](content/friends.md) 中的 `friends` 列表 |
@@ -60,6 +61,18 @@ draft: true
 ```
 
 草稿可以通过带 `--buildDrafts` 的本地预览查看，但不会进入正式构建。`draft` 只控制网页是否发布，公开仓库里的源文件仍然公开。
+
+## 写一条短评
+
+每条短评在 [content/reviews/](content/reviews/) 下单独存为一个 Markdown 文件。运行下面的命令可生成带标题和日期的草稿。
+
+```powershell
+.\scripts\hugo.ps1 new content 'reviews/短评标题.md'
+```
+
+在第二条 `---` 下写正文。有对应的博文时，可在文件头加一行 `post: 分割的铁律`，填博文的文件名（不含 `.md`）或目录名，页面就会显示「读长文」链接。
+
+「博客 → 短评」按时间从新到旧展示全文，首页只摘录最新一条。在正文中另起一行写 `<!--more-->` 可以指定首页摘录的结束位置。首次发布时，将 [栏目首页](content/reviews/_index.md) 和准备发布的短评都设为 `draft: false`。
 
 ## 维护学术主页
 
