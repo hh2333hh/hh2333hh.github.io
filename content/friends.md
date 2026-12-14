@@ -19,6 +19,6 @@ friends:
 
   - name: pride7
     url: "https://pride7.github.io/"
-    description: "分享有意思的软件、自己做的游戏，还有平时折腾出来的小玩意。"
+    description: "想要成为资深游戏开发者"
     avatar: "friends/pride7.jpg"
 ---
